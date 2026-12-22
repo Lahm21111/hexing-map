@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>合兴社区</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px "Microsoft YaHei",sans-serif;color:#163736;display:flex;height:100vh;background:#edf3f1}button,input{font:inherit;color:inherit;border:0;background:white;border-radius:9px}button{cursor:pointer;padding:10px 14px}button:hover,.active{background:#e6f5f1;color:#087766}aside{width:274px;background:white;box-shadow:2px 0 20px #1232;z-index:2;display:flex;flex-direction:column;overflow:auto;padding:22px 18px;gap:14px}header{display:flex;gap:12px;align-items:center}svg{background:#106a5e;border-radius:12px;padding:8px}h1{font-size:21px;letter-spacing:2px;margin:0 0 3px}small,footer{font-size:12px;color:#708786}input{width:100%;padding:12px;background:#f1f6f5;outline-color:#379b8b}section{position:relative}#results{position:absolute;top:46px;max-height:48vh;overflow:auto;width:100%;z-index:4}#results:empty{display:none}#results button{width:100%;text-align:left}nav button{width:100%;display:flex;align-items:center;gap:11px;padding:clamp(7px,1.25vh,14px) 10px}i{width:12px;height:12px;border-radius:4px}nav small{margin-left:auto}strong{display:flex;justify-content:space-between;padding:0 9px;align-items:center}footer{margin-top:auto;line-height:1.9}footer button{width:100%;background:#f7f4ea;color:#946021;margin-bottom:8px}main{flex:1;position:relative;overflow:hidden}canvas{width:100%;height:100%;touch-action:none;cursor:grab}.box{background:white;border-radius:13px;padding:5px;box-shadow:0 4px 20px #254e4921;border:1px solid #244d4915}main .box{position:absolute}#modes{left:22px;top:20px}#modes .active,#focus{background:#126f61;color:white}#tools{right:20px;bottom:45px;display:grid;gap:3px}#tools button{font-size:18px;padding:8px 10px}#tools .word{font-size:13px}#north{right:20px;top:20px;text-align:center;padding:10px 15px;font-size:11px}#needle{font-size:22px;color:#0a7969}#info{left:22px;bottom:42px;padding:17px;width:238px}#info h2{margin:7px 0;font-size:19px}#close{float:right;padding:1px 6px;font-size:18px}#info p{line-height:1.8;margin:8px 0;font-size:13px}#focus{width:100%}#hint{position:absolute;bottom:0;left:0;width:100%;background:#ffffffdb;padding:6px 16px;font-size:12px;color:#466661}dialog{border:none;border-radius:18px;width:min(760px,90vw);color:inherit}dialog::backdrop{background:#103c3966}#log{overflow:auto;max-height:65vh}#log button{display:block;text-align:left;width:100%;border-bottom:1px solid #eee;font-size:13px}#log button:hover{background:#eef8f5}#cancel{float:right} @media(max-width:850px){aside{width:215px;padding:12px}#hint{font-size:10px}}
+
+#tip{position:fixed;pointer-events:none;z-index:9;white-space:pre-line;color:#fff;background:#103d39f5;border-radius:10px;padding:10px 15px;line-height:1.8;box-shadow:0 4px 16px #1233;font-size:13px}
+label{display:block;font-size:13px;font-weight:bold;margin:0 0 7px 2px}#query{border:1px solid #9dc8be;background:#f7fcfa}#results{top:70px}#info{width:265px;max-height:70vh;overflow:auto}#detail{white-space:pre-line}#entry{width:100%;margin-bottom:7px;background:#eef5f3;color:#11675d}#area{font-weight:bold}
+
+body{background:#e9f0f4;color:#203952}aside{background:#fbfdff;padding:24px 18px;box-shadow:4px 0 22px #1a45651a}
+header{padding:0 6px 16px;border-bottom:1px solid #dce7ee}h1{font-size:24px;letter-spacing:3px;color:#153753;margin:0}
+svg,#modes .active,#focus{background:#135d78}small,footer{color:#60788b}
+nav button{background:transparent;font-weight:500;margin-bottom:2px}nav button:hover,button:hover,.active{background:#e2f2f5;color:#08687c}nav .active{font-weight:700;box-shadow:inset 3px 0 #138698}
+nav i{border-radius:50%;box-shadow:0 0 0 3px #fff}#query{background:white;border:1px solid #cedee8;outline-color:#278aa8}
+#north,#tools,#modes,#info{box-shadow:0 4px 18px #263e5a1a}#north,#hint{color:#45657c}#needle{color:#196886}
+#review{background:#eaf1f7;color:#305777}#tip{background:#193950f5}
+@media(max-height:780px){aside{padding-block:13px;gap:9px}nav button{padding-block:7px}header{padding-bottom:10px}}
+header svg{background:transparent;padding:0;border-radius:0;flex-shrink:0}
+header{border-color:#eaded5}h1{color:#942729}aside{background:#fffdfa}
+#modes .active,#focus{background:#ac2b30;color:white}
+nav button:hover,button:hover,.active{background:#fff0e9;color:#992528}
+nav .active{box-shadow:inset 3px 0 #c63732}
+#query{outline-color:#c64739;border-color:#dfd6cc}
+#needle{color:#b3292e}#review{background:#faf0df;color:#80541a}
+header{justify-content:flex-start;gap:7px;padding-inline:0}header h1{white-space:nowrap;letter-spacing:2px}header svg{width:46px;height:46px}@media(max-width:850px){header svg{width:34px;height:34px}header h1{font-size:19px;letter-spacing:1px}}#orbit.active{background:#a52b30;color:white}header{gap:6px}header svg+svg{width:52px;height:52px}header h1{font-size:28px;letter-spacing:3px}
+@media(max-width:850px){header svg+svg{width:38px;height:38px}header h1{font-size:22px;letter-spacing:1px}}
+@media(max-width:680px){header svg+svg{width:36px;height:36px}header h1{font-size:19px}}
+@media(max-width:680px){
+ body{display:block;height:100dvh}aside{position:absolute;inset:0 0 auto;width:100%;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;gap:6px;overflow:visible}
+ header{padding:0;border:0;gap:6px}header svg{width:32px;height:32px}h1{font-size:16px;letter-spacing:1px}
+ aside strong,footer,section label,nav small{display:none}#query{padding:9px;font-size:14px}#results{top:40px}
+ nav{display:flex;grid-column:1/-1;overflow:auto}nav button{width:auto;flex:none;gap:5px;padding:6px;font-size:13px}
+ main{position:absolute;inset:91px 0 0}#tools{right:6px;bottom:52px}#modes{top:6px;left:6px}#north{top:6px;right:6px}
+ #info{left:6px;bottom:48px;width:min(245px,72vw);padding:10px}#hint{font-size:11px}
+}</style>
+<aside><header><svg width="50" height="50" viewBox="21 9 485 472" role="img" aria-label="合兴社区标志" xmlns="http://www.w3.org/2000/svg">
+<path fill="#df2926" d="M132 122C141 60 195 12 260 12C324 12 378 56 389 117C454 126 503 180 503 244C503 306 457 357 396 367C390 407 363 445 326 464C245 415 143 304 117 220C104 176 110 145 137 126Q172 101 222 144L239 127Q185 86 132 122C35 194 150 359 277 477C213 482 151 439 138 373C72 362 24 311 24 247C24 185 69 132 132 122Z"/>
+<g fill="#ffda48">
+<path d="M273 102C315 86 361 92 384 121Q354 102 308 109Q294 101 273 102ZM384 121C462 177 400 300 310 406L278 372C373 280 443 179 384 121Z"/>
+<path d="M270 109C366 115 349 282 228 222L225 225A10 10 0 1 1 219 216L220 215L211 204L221 194C290 253 358 174 270 109Z"/>
+<path d="M219 160L250 129Q261 132 270 125L280 135L265 150L334 220L318 236L249 167L237 178Z"/>
+</g></svg><svg width="50" height="50" viewBox="0 0 122 112" role="img" aria-label="合兴社区合意暖心标志" xmlns="http://www.w3.org/2000/svg">
+<g fill="#c41630"><path d="M13 26Q39 27 56 43C61 23 74 10 95 3Q74 33 58 105Q49 61 13 26Z"/><path d="M23 46Q45 71 54 108Q-5 74 23 46Z"/><circle cx="13" cy="41" r="4.5"/><circle cx="52" cy="22" r="5.5"/></g>
+<g fill="#e53541"><path d="M88 31C111 43 84 86 64 106Q71 61 88 31Z"/><circle cx="98" cy="21" r="5"/></g>
+<g fill="#ed9c25"><path d="M11 75Q22 89 40 105Q2 93 11 75ZM74 105Q94 88 103 67Q119 78 74 105Z"/><circle cx="5" cy="68" r="4"/><circle cx="108" cy="56" r="4"/></g></svg><div><h1>合兴社区</h1></div></header>
+<section><label for="query">⌕　检索小区名称、楼栋号</label><input id="query" placeholder="例如 兴华园 12号楼" aria-label="检索小区名称、楼栋号" autocomplete="off"><div id="results" class="box"></div></section>
+<strong>小区图例 <small>图面住宅栋数</small></strong><nav id="list"></nav>
+<footer>★ 党群服务中心　＊ 资料待补充<br>示意地图 · 部分分界及层数待核</footer></aside>
+<main><canvas id="map"></canvas><div class="box" id="modes"><button id="flat">2D 平面</button><button id="model">3D 白模</button></div><div class="box" id="north">N<div id="needle">▲</div></div>
+<div class="box" id="tools"><button id="spin" class="word" title="绕当前视点旋转一周">360°旋转</button><button id="orbit" class="word" aria-pressed="false" title="开启后按住左键拖动，左右旋转、上下改变俯仰">手动视角</button><button id="plus">＋</button><button id="minus">−</button><button class="word" id="reset" title="查看完整辖区">全景</button></div>
+<div id="info" class="box" hidden><button id="close">×</button><small id="area"></small><h2 id="title"></h2><p id="detail"></p><button id="focus">定位并放大</button></div><div id="hint"></div></main>
+<div id="tip" hidden></div>
+<script src="data.js"></script><script src="app.js"></script></html>
